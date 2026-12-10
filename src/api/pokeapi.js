@@ -27,6 +27,19 @@ export function imagem(id) {
   return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`
 }
 
+// Acha um Pokémon da lista pelo nome ou número digitado
+export function procurar(lista, texto) {
+  const termo = texto.trim().toLowerCase().replace(/^(#|n[ºo°]\.?\s*)/, '')
+  if (!termo) return null
+  if (/^\d+$/.test(termo)) return lista.find((p) => p.id === Number(termo)) ?? null
+  return (
+    lista.find((p) => p.nome.toLowerCase() === termo) ??
+    lista.find((p) => p.nome.toLowerCase().startsWith(termo)) ??
+    lista.find((p) => p.nome.toLowerCase().includes(termo)) ??
+    null
+  )
+}
+
 export function numero(id) {
   return `#${String(id).padStart(3, '0')}`
 }
@@ -99,5 +112,6 @@ export async function buscarPokemon(id) {
     categoria: textoEm(especie.genera, 'genus'),
     descricao: textoEm(especie.flavor_text_entries, 'flavor_text'),
     evolucao: estagiosDaEvolucao(cadeia.chain),
+    grito: { atual: poke.cries?.latest, classico: poke.cries?.legacy },
   }
 }

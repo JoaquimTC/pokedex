@@ -33,7 +33,7 @@ export default function Listagem() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-display text-5xl">Pokémon</h1>
         {lista && (
-          <p className="text-tinta/60" aria-live="polite">
+          <p className="text-white/75" aria-live="polite">
             {filtrados.length === lista.length
               ? `${lista.length} Pokémon`
               : `Mostrando ${filtrados.length} de ${lista.length}`}
@@ -41,9 +41,9 @@ export default function Listagem() {
         )}
       </div>
 
-      <div className="mt-6 flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-tinta/10 sm:p-5">
+      <div className="mt-6 flex flex-col gap-4 rounded-3xl bg-dex p-4 shadow-[0_8px_0_var(--color-dex-escuro)] sm:p-5">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="busca" className="text-sm font-bold">Buscar pelo nome ou número</label>
+          <label htmlFor="busca" className="text-sm font-bold text-white">Buscar pelo nome ou número</label>
           <input
             id="busca"
             type="search"
@@ -51,7 +51,7 @@ export default function Listagem() {
             onChange={(e) => mudarFiltro('busca', e.target.value)}
             placeholder="Ex: Pikachu ou 25"
             autoComplete="off"
-            className="h-11 rounded-xl border-2 border-tinta/15 bg-papel px-4 text-base outline-none focus:border-tinta"
+            className="h-12 rounded-lg border-4 border-black/60 bg-tela px-3 font-tela text-2xl text-led placeholder:text-led/40 outline-none focus:border-lente"
           />
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tipo">
@@ -59,7 +59,7 @@ export default function Listagem() {
             onClick={() => mudarFiltro('tipo', '')}
             aria-pressed={!tipo}
             className={`min-h-10 rounded-full px-4 font-bold transition-colors ${
-              !tipo ? 'bg-tinta text-white' : 'bg-papel text-tinta hover:bg-tinta/10'
+              !tipo ? 'bg-white text-dex' : 'bg-dex-escuro text-white hover:bg-black/30'
             }`}
           >
             Todos
@@ -76,7 +76,7 @@ export default function Listagem() {
                 style={
                   ativo
                     ? { background: t.cor, color: t.claro ? '#1E2A5A' : '#fff' }
-                    : { background: '#F6F4EF', color: '#1E2A5A' }
+                    : { background: 'var(--color-dex-escuro)', color: '#fff' }
                 }
               >
                 {!ativo && <span className="h-3 w-3 rounded-full" style={{ background: t.cor }} aria-hidden="true" />}
@@ -108,12 +108,12 @@ export default function Listagem() {
           ))}
         </ul>
       ) : (
-        <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-tinta/20 px-4 py-14 text-center">
+        <div className="mt-8 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-white/40 px-4 py-14 text-center">
           <p className="font-display text-2xl">Nenhum Pokémon encontrado</p>
-          <p className="text-tinta/60">
+          <p className="text-white/75">
             Nada combina com “{busca}”{tipo && ` no tipo ${TIPOS[tipo]?.nome}`}.
           </p>
-          <button onClick={() => setParams({}, { replace: true })} className="mt-2 rounded-full bg-tinta px-5 py-2.5 font-bold text-white">
+          <button onClick={() => setParams({}, { replace: true })} className="mt-2 rounded-full bg-white px-5 py-2.5 font-bold text-dex">
             Limpar filtros
           </button>
         </div>

@@ -1,6 +1,8 @@
 # Pokédex — App multi-página com React Router
 
-Pokédex com os 151 Pokémon da primeira geração. Os dados e as imagens vêm da [PokéAPI](https://pokeapi.co), uma API pública e gratuita.
+Pokédex com os 151 Pokémon da primeira geração, com o visual do aparelho: carcaça vermelha, lente azul, tela, direcional e o **grito** de cada Pokémon. Os dados, as imagens e os sons vêm da [PokéAPI](https://pokeapi.co), uma API pública e gratuita.
+
+**Como usar:** pesquise pelo nome ou pelo número (ex: `Pikachu` ou `25`). O Pokémon aparece na tela com o número da Pokédex e solta o grito. O botão preto toca o grito de novo, e dá para trocar entre o grito atual e o do Game Boy. O direcional e as setas ← → do teclado passam para o Pokémon anterior ou o próximo.
 
 Feito com **React + Vite**, **React Router** e **Tailwind CSS**.
 
@@ -17,9 +19,9 @@ Precisa de internet, porque os dados vêm da PokéAPI.
 
 | Rota | Página | O que mostra |
 |---|---|---|
-| `/` | `Home` | Apresentação, Pokémon do dia e os tipos |
+| `/` | `Home` | A Pokédex com o Pokémon do dia e a pesquisa |
 | `/pokemon` | `Listagem` | Os 151 Pokémon, com busca e filtro por tipo |
-| `/pokemon/:id` | `Detalhes` | Ficha completa do Pokémon do `id` da URL |
+| `/pokemon/:id` | `Detalhes` | A Pokédex aberta com o Pokémon do `id` da URL |
 | `*` | `NaoEncontrado` | Página 404 para endereços que não existem |
 
 ## Estrutura
@@ -29,8 +31,13 @@ src/
 ├── main.jsx                 # BrowserRouter envolvendo o app
 ├── App.jsx                  # Routes e Route (rotas aninhadas no Layout)
 ├── api/pokeapi.js           # funções que buscam os dados na PokéAPI
-├── hooks/useBusca.js        # useEffect que busca os dados e trata carregando/erro
+├── hooks/
+│   ├── useBusca.js          # useEffect que busca os dados e trata carregando/erro
+│   └── useGrito.js          # toca o grito do Pokémon
 ├── components/
+│   ├── Dex.jsx              # peças do aparelho: lente, tela, direcional
+│   ├── DexEsquerda.jsx      # metade esquerda da Pokédex (tela + grito + busca)
+│   ├── BuscaDex.jsx         # pesquisa por nome ou número
 │   ├── Layout.jsx           # NavBar + <Outlet /> + Rodape
 │   ├── NavBar.jsx           # NavLink com classe de ativo, menu no celular
 │   ├── Rodape.jsx
@@ -57,6 +64,7 @@ src/
 - **Páginas:** `Home`, `Listagem` e `Detalhes`, mais uma página 404.
 - **NavBar fixa no topo** (`fixed top-0`), responsiva: no celular os links viram um menu que abre e fecha.
 - **`NavLink`:** recebe `isActive` e aplica a classe de ativo (fundo branco) no link da página atual. O link "Início" usa `end` para não ficar ativo em todas as rotas.
+- **Visual:** fundo azul com a Pokédex vermelha. Na página de detalhes ela aparece aberta, com as duas metades e a dobradiça no meio; no celular as metades ficam uma embaixo da outra.
 - **`Outlet`:** todas as rotas estão aninhadas dentro do `Layout`. NavBar e rodapé são escritos uma vez só, e a página da rota aparece no lugar do `<Outlet />`.
 
 ## Parte 3 — Rota dinâmica com `useParams`
@@ -70,7 +78,11 @@ const { id } = useParams()
 
 A página mostra na tela o endereço e o ID lidos da URL (caixa "Lido da URL com useParams"). Se o ID não existir (ex: `/pokemon/999`), aparece uma mensagem com link para a lista.
 
+A pesquisa da Pokédex também usa a rota dinâmica: ao buscar "Pikachu", o app navega para `/pokemon/25`, e a página de detalhes lê o `25` com o `useParams`.
+
 **Extras:**
+- grito de cada Pokémon (versão atual e do Game Boy);
+- setas do teclado trocam de Pokémon (`useEffect` com `addEventListener` e cleanup com `removeEventListener`);
 - os filtros da listagem ficam na URL com `useSearchParams` (`/pokemon?tipo=fire`);
 - o botão "Sortear Pokémon" usa `useNavigate`;
 - a página de detalhes tem a linha de evolução (com as evoluções alternativas do Eevee) e links para o Pokémon anterior e o próximo;

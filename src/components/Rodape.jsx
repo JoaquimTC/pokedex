@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 export default function Rodape() {
   return (
-    <footer className="bg-tinta text-white/70">
+    <footer className="bg-azul-escuro text-white/70">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
           <Link to="/" className="font-display text-lg text-white">Pokédex</Link>

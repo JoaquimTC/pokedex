@@ -14,7 +14,7 @@ export default function Layout() {
   }, [pathname])
 
   return (
-    <div className="flex min-h-screen flex-col bg-papel font-sans text-tinta">
+    <div className="fundo-azul flex min-h-screen flex-col font-sans text-white">
       <NavBar />
       <main className="flex-1 pt-16">
         <Outlet />

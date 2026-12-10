@@ -10,10 +10,10 @@ export default function CartaoPokemon({ pokemon }) {
   return (
     <Link
       to={`/pokemon/${pokemon.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-tinta/10 transition-shadow hover:shadow-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tinta"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white text-tinta shadow-[0_6px_0_rgb(0_0_0/0.2)] transition-transform hover:-translate-y-1 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[#ffd23f] motion-reduce:transition-none"
     >
       <div className="relative grid place-items-center px-6 pt-7 pb-2" style={{ background: `${cor}26` }}>
-        <span className="absolute top-3 left-4 font-display text-tinta/40">{numero(pokemon.id)}</span>
+        <span className="absolute top-2 left-3 font-tela text-2xl text-tinta/50">{numero(pokemon.id)}</span>
         <ImagemPokemon
           id={pokemon.id}
           nome={pokemon.nome}
@@ -34,7 +34,7 @@ export default function CartaoPokemon({ pokemon }) {
 
 export function CartaoCarregando() {
   return (
-    <div className="flex animate-pulse flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-tinta/10 motion-reduce:animate-none">
+    <div className="flex animate-pulse flex-col overflow-hidden rounded-2xl bg-white/90 motion-reduce:animate-none">
       <div className="aspect-[4/3] bg-tinta/5" />
       <div className="flex flex-col gap-2 p-4">
         <div className="h-6 w-2/3 rounded bg-tinta/10" />
