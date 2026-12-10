@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Controles, Tela, Topo } from './Dex'
+import { Controles, SeletorVisual, Tela, Topo } from './Dex'
 import BuscaDex from './BuscaDex'
 import { TOTAL } from '../api/pokeapi'
 import { TIPOS } from '../data/tipos'
@@ -10,6 +10,8 @@ export default function DexEsquerda({ id, poke, carregando, lista, mensagem, aut
   const { tocar, tocando } = useGrito()
   const [versao, setVersao] = useState('atual')
   const [naoAchou, setNaoAchou] = useState(null) // { texto, id }
+  const [estilo, setEstilo] = useState('3d')
+  const [shiny, setShiny] = useState(false)
 
   const urlGrito = poke?.grito?.[versao] ?? poke?.grito?.atual
 
@@ -24,9 +26,9 @@ export default function DexEsquerda({ id, poke, carregando, lista, mensagem, aut
   return (
     <section
       aria-label="Pokédex"
-      className={`flex flex-col rounded-3xl bg-dex shadow-[0_10px_0_var(--color-dex-escuro),0_24px_40px_rgb(0_0_0/0.35)] ${className}`}
+      className={`carcaca flex flex-col rounded-3xl ${className}`}
     >
-      <Topo piscando={tocando} />
+      <Topo piscando={tocando || carregando} />
       <div className="flex flex-col gap-5 px-5 pb-6">
         <Tela
           id={id}
@@ -35,7 +37,12 @@ export default function DexEsquerda({ id, poke, carregando, lista, mensagem, aut
           carregando={carregando}
           mensagem={avisoBusca ?? mensagem}
           tocando={tocando}
+          estilo={estilo}
+          shiny={shiny}
         />
+        {id && !mensagem && !avisoBusca && (
+          <SeletorVisual estilo={estilo} onEstilo={setEstilo} shiny={shiny} onShiny={setShiny} />
+        )}
         {id && !mensagem && (
           <Controles
             id={id}

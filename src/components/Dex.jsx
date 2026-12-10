@@ -1,40 +1,54 @@
 // Peças do aparelho Pokédex desenhadas com Tailwind.
 import { Link } from 'react-router-dom'
 import ImagemPokemon from './ImagemPokemon'
+import Inclina3D from './Inclina3D'
 import { numero } from '../api/pokeapi'
 
 // Lente azul grande + três luzinhas no topo
 export function Topo({ piscando = false }) {
   return (
     <div className="relative flex items-start gap-4 px-5 pt-5 pb-6">
-      <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-white shadow-[0_4px_0_rgb(0_0_0/0.25)] sm:h-24 sm:w-24">
+      <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-gradient-to-b from-white to-[#d9d9d9] shadow-[0_4px_0_rgb(0_0_0/0.25),inset_0_-3px_0_rgb(0_0_0/0.1)] sm:h-24 sm:w-24">
         <div className="relative h-[80%] w-[80%] rounded-full bg-gradient-to-br from-[#8fd3ff] via-lente to-[#0f5fc4] ring-4 ring-[#0b3f8a]">
           <span className="absolute top-[18%] left-[22%] h-[26%] w-[26%] rounded-full bg-white/80" />
+          <span className="absolute right-[20%] bottom-[16%] h-[12%] w-[12%] rounded-full bg-white/40" />
           {piscando && <span className="anima-pisca absolute inset-0 rounded-full bg-white/40" />}
         </div>
       </div>
       <div className="mt-1 flex gap-2" aria-hidden="true">
-        <span className="h-4 w-4 rounded-full bg-[#ff4b4b] ring-2 ring-black/40" />
-        <span className="h-4 w-4 rounded-full bg-[#ffd23f] ring-2 ring-black/40" />
-        <span className="h-4 w-4 rounded-full bg-[#31d158] ring-2 ring-black/40" />
+        <span className="h-4 w-4 rounded-full bg-[#ff4b4b] shadow-[inset_-2px_-2px_0_rgb(0_0_0/0.25),inset_2px_2px_0_rgb(255_255_255/0.5)] ring-2 ring-black/40" />
+        <span className="h-4 w-4 rounded-full bg-[#ffd23f] shadow-[inset_-2px_-2px_0_rgb(0_0_0/0.25),inset_2px_2px_0_rgb(255_255_255/0.5)] ring-2 ring-black/40" />
+        <span className="h-4 w-4 rounded-full bg-[#31d158] shadow-[inset_-2px_-2px_0_rgb(0_0_0/0.25),inset_2px_2px_0_rgb(255_255_255/0.5)] ring-2 ring-black/40" />
       </div>
       {/* degrau característico da tampa */}
-      <div className="absolute inset-x-0 bottom-0 h-1.5 bg-dex-escuro [clip-path:polygon(0_0,55%_0,62%_100%,100%_100%,100%_100%,0_100%)]" />
+      <svg className="absolute inset-x-0 bottom-0 h-5 w-full" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 4 H210 L240 17 H400" fill="none" stroke="rgb(0 0 0 / 0.28)" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        <path d="M0 6 H209 L239 19 H400" fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      </svg>
     </div>
   )
 }
 
 // Tela principal: imagem do Pokémon, número e nome
-export function Tela({ id, nome, cor = '#3aa6f2', carregando = false, mensagem, tocando = false }) {
+export function Tela({ id, nome, cor = '#3aa6f2', carregando = false, mensagem, tocando = false, estilo = '3d', shiny = false }) {
+  const animado = estilo === 'animado' || estilo === 'costas'
+
   return (
-    <div className="rounded-xl rounded-bl-[2.5rem] bg-moldura p-4 pb-3 shadow-[inset_0_-4px_0_rgb(0_0_0/0.15)]">
+    <div className="rounded-xl rounded-bl-[2.5rem] bg-gradient-to-b from-[#f2f2f2] to-[#d6d6d6] p-4 pb-3 shadow-[inset_0_2px_0_#fff,inset_0_-4px_0_rgb(0_0_0/0.15),0_3px_0_rgb(0_0_0/0.2)]">
       <div className="mb-2 flex justify-center gap-3" aria-hidden="true">
         <span className="h-2 w-2 rounded-full bg-dex" />
         <span className="h-2 w-2 rounded-full bg-dex" />
       </div>
 
-      <div className="linhas-tela relative aspect-[4/3] overflow-hidden rounded-md bg-tela ring-4 ring-black/70">
+      <Inclina3D className="aspect-[4/3] rounded-md">
+      <div className="linhas-tela relative h-full overflow-hidden rounded-md bg-tela ring-4 ring-black/70 [transform-style:preserve-3d]">
         <div className="absolute inset-0 opacity-40" style={{ background: `radial-gradient(circle at 50% 55%, ${cor}, transparent 65%)` }} />
+        {/* chão em perspectiva, para dar profundidade */}
+        <div
+          className="absolute inset-x-[-20%] bottom-[-10%] h-[55%] opacity-30 [transform:rotateX(70deg)]"
+          style={{ backgroundImage: 'linear-gradient(rgb(142 240 154 / 0.6) 1px, transparent 1px), linear-gradient(90deg, rgb(142 240 154 / 0.6) 1px, transparent 1px)', backgroundSize: '28px 28px' }}
+          aria-hidden="true"
+        />
 
         {mensagem ? (
           <div className="absolute inset-0 grid place-items-center p-4 text-center font-tela text-2xl leading-tight text-led">
@@ -43,17 +57,52 @@ export function Tela({ id, nome, cor = '#3aa6f2', carregando = false, mensagem, 
         ) : (
           <>
             {id && (
-              <div key={id} className="anima-pulo absolute inset-x-0 top-[6%] bottom-[22%] grid place-items-center">
-                <ImagemPokemon id={id} nome={nome ?? ''} prioridade className="h-full w-auto drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)]" />
+              <div className="absolute inset-x-0 top-[5%] bottom-[16%] [transform:translateZ(30px)]">
+                <div key={`${id}-${estilo}-${shiny}`} className="anima-pulo relative h-full w-full">
+                  {/* sombra no chão */}
+                  <span className="absolute bottom-[2%] left-1/2 h-[10%] w-[45%] -translate-x-1/2 rounded-[50%] bg-black/50 blur-md" aria-hidden="true" />
+                  <ImagemPokemon
+                    id={id}
+                    nome={nome ?? ''}
+                    estilo={estilo}
+                    shiny={shiny}
+                    prioridade
+                    className={`absolute inset-x-0 bottom-[4%] mx-auto w-full drop-shadow-[0_8px_12px_rgb(0_0_0/0.55)] ${animado ? 'h-[70%]' : 'h-[96%]'}`}
+                  />
+                </div>
               </div>
             )}
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-black/45 px-3 py-1.5 font-tela text-led">
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-black/45 px-3 py-1.5 font-tela text-led [transform:translateZ(30px)]">
               <span className="text-2xl leading-none">{id ? numero(id) : '#---'}</span>
               <span className="truncate text-2xl leading-none uppercase">{carregando ? 'Lendo...' : nome}</span>
             </div>
+            {/* tela "ligando" a cada troca */}
+            <span
+              key={`varre-${id}-${estilo}-${shiny}`}
+              className="anima-varre pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-transparent via-led/25 to-transparent"
+              aria-hidden="true"
+            />
+            {shiny &&
+              [
+                ['18%', '20%', '0s'],
+                ['72%', '14%', '.4s'],
+                ['82%', '52%', '.9s'],
+                ['12%', '58%', '1.2s'],
+                ['48%', '8%', '.7s'],
+              ].map(([x, y, atraso]) => (
+                <span
+                  key={x + y}
+                  className="anima-brilha pointer-events-none absolute text-2xl text-[#ffe680] [text-shadow:0_0_8px_#fff]"
+                  style={{ left: x, top: y, animationDelay: atraso }}
+                  aria-hidden="true"
+                >
+                  ✦
+                </span>
+              ))}
           </>
         )}
       </div>
+      </Inclina3D>
 
       <div className="mt-3 flex items-center justify-between">
         <span className={`h-5 w-5 rounded-full bg-dex ring-2 ring-black/30 ${tocando ? 'anima-pisca' : ''}`} aria-hidden="true" />
@@ -141,5 +190,44 @@ function SetaDirecional({ para, lado }) {
         <path d={seta} />
       </svg>
     </Link>
+  )
+}
+
+// Botões para escolher como o Pokémon aparece na tela
+const ESTILOS = [
+  ['3d', '3D'],
+  ['animado', 'Animado'],
+  ['costas', 'Costas'],
+  ['arte', 'Arte'],
+]
+
+export function SeletorVisual({ estilo, onEstilo, shiny, onShiny }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-1 gap-1 rounded-lg bg-dex-escuro p-1" role="group" aria-label="Visual do Pokémon">
+        {ESTILOS.map(([chave, texto]) => (
+          <button
+            key={chave}
+            onClick={() => onEstilo(chave)}
+            aria-pressed={estilo === chave}
+            className={`h-9 min-w-0 flex-1 rounded-md px-2 text-sm font-bold transition-colors ${
+              estilo === chave ? 'bg-white text-dex shadow' : 'text-white/80 hover:bg-white/10'
+            }`}
+          >
+            {texto}
+          </button>
+        ))}
+      </div>
+      <button
+        onClick={() => onShiny(!shiny)}
+        aria-pressed={shiny}
+        title="Mostrar a versão shiny (cores raras)"
+        className={`h-11 rounded-lg px-3 text-sm font-bold ring-2 transition-colors ${
+          shiny ? 'bg-[#ffd23f] text-tinta ring-[#ffd23f]' : 'bg-dex-escuro text-white/80 ring-black/20 hover:text-white'
+        }`}
+      >
+        ✨ Shiny
+      </button>
+    </div>
   )
 }

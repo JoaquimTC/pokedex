@@ -64,7 +64,16 @@ export default function Detalhes() {
           ))}
         </div>
 
-        <section aria-label="Dados do Pokémon" className="flex flex-col rounded-3xl bg-dex shadow-[0_10px_0_var(--color-dex-escuro),0_24px_40px_rgb(0_0_0/0.35)] lg:mt-14 lg:rounded-l-lg">
+        <section aria-label="Dados do Pokémon" className="carcaca relative flex flex-col rounded-3xl lg:rounded-l-lg">
+          {/* tampa da metade direita */}
+          <div className="relative hidden h-16 items-center justify-end gap-2 px-6 lg:flex" aria-hidden="true">
+            <span className="h-2 w-10 rounded-full bg-black/25 shadow-[inset_0_1px_0_rgb(0_0_0/0.3)]" />
+            <span className="h-2 w-10 rounded-full bg-black/25 shadow-[inset_0_1px_0_rgb(0_0_0/0.3)]" />
+            <svg className="absolute inset-x-0 bottom-0 h-5 w-full" viewBox="0 0 400 20" preserveAspectRatio="none">
+              <path d="M0 17 H160 L190 4 H400" fill="none" stroke="rgb(0 0 0 / 0.28)" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+              <path d="M0 19 H159 L189 6 H400" fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            </svg>
+          </div>
           <div className="flex flex-col gap-5 p-5">
             {!valido ? (
               <Invalido id={id} pathname={pathname} />
@@ -129,7 +138,7 @@ function Dados({ poke, pathname, id }) {
       {/* teclas azuis do aparelho, cada uma com um dado */}
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {teclas.map(([rotulo, valor]) => (
-          <div key={rotulo} className="rounded-md bg-lente px-2 py-2 text-center shadow-[0_4px_0_#0b3f8a]">
+          <div key={rotulo} className="rounded-md bg-gradient-to-b from-[#5bb8ff] to-lente px-2 py-2 text-center shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_4px_0_#0b3f8a]">
             <dt className="text-xs font-bold text-white/80">{rotulo}</dt>
             <dd className="font-tela text-2xl leading-none text-white">{valor}</dd>
           </div>
@@ -143,7 +152,9 @@ function Dados({ poke, pathname, id }) {
               <span>{NOMES_STATS[s.nome] ?? s.nome}</span>
               <span className="text-right">{s.valor}</span>
               <span className="h-2.5 overflow-hidden rounded-sm bg-led/15">
-                <span className="block h-full bg-led" style={{ width: `${(s.valor / 255) * 100}%` }} />
+                <span className="block h-full overflow-hidden" style={{ width: `${(s.valor / 255) * 100}%` }}>
+                  <span key={poke.id} className="anima-enche block h-full bg-led shadow-[0_0_8px_var(--color-led)]" />
+                </span>
               </span>
             </li>
           ))}

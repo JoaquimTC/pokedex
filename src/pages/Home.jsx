@@ -1,7 +1,17 @@
 import { Link } from 'react-router-dom'
 import DexEsquerda from '../components/DexEsquerda'
+import ImagemPokemon from '../components/ImagemPokemon'
 import { TOTAL, buscarLista, buscarPokemon } from '../api/pokeapi'
 import { useBusca } from '../hooks/useBusca'
+
+const POPULARES = [
+  [25, 'Pikachu'],
+  [6, 'Charizard'],
+  [94, 'Gengar'],
+  [133, 'Eevee'],
+  [143, 'Snorlax'],
+  [150, 'Mewtwo'],
+]
 
 // Muda a cada dia, mas é o mesmo para todo mundo no mesmo dia
 function idDoDia() {
@@ -23,10 +33,29 @@ export default function Home() {
           Pesquise qualquer um dos {TOTAL} Pokémon da primeira geração pelo nome ou pelo número.
           Ele aparece na tela, solta o grito e mostra tipos, atributos e evolução.
         </p>
-        <ul className="flex flex-col gap-2 text-white/85">
-          <li>Aperte o botão preto para ouvir o grito.</li>
-          <li>Use o direcional para ir ao Pokémon anterior ou ao próximo.</li>
-          <li>Troque entre o grito atual e o do Game Boy.</li>
+        <div>
+          <p className="mb-2 text-sm font-bold text-white/70">Experimente</p>
+          <ul className="flex flex-wrap gap-2">
+            {POPULARES.map(([id, nome]) => (
+              <li key={id}>
+                <Link
+                  to={`/pokemon/${id}`}
+                  state={{ tocar: true }}
+                  className="flex items-center gap-1.5 rounded-full bg-white/10 py-1 pr-4 pl-1 font-bold ring-1 ring-white/20 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-white/90">
+                    <ImagemPokemon id={id} nome="" className="w-8" />
+                  </span>
+                  {nome}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul className="flex flex-col gap-1.5 text-sm text-white/75">
+          <li>O botão preto toca o grito, que pode ser o atual ou o do Game Boy.</li>
+          <li>Os botões abaixo da tela mostram o Pokémon em 3D, animado, de costas ou shiny.</li>
+          <li>Passe o mouse (ou arraste o dedo) na tela para inclinar em 3D.</li>
         </ul>
         <div className="flex flex-wrap gap-3">
           <Link
@@ -44,7 +73,7 @@ export default function Home() {
         </div>
       </div>
 
-      <DexEsquerda id={destaqueId} poke={destaque} carregando={carregando} lista={lista} />
+      <DexEsquerda id={destaqueId} poke={destaque} carregando={carregando} lista={lista} className="order-first md:order-none" />
     </div>
   )
 }

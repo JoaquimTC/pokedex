@@ -81,6 +81,7 @@ A página mostra na tela o endereço e o ID lidos da URL (caixa "Lido da URL com
 A pesquisa da Pokédex também usa a rota dinâmica: ao buscar "Pikachu", o app navega para `/pokemon/25`, e a página de detalhes lê o `25` com o `useParams`.
 
 **Extras:**
+- modelos 3D do Pokémon HOME, modelos animados (de frente e de costas), versão shiny e efeito de inclinação 3D que acompanha o mouse;
 - grito de cada Pokémon (versão atual e do Game Boy);
 - setas do teclado trocam de Pokémon (`useEffect` com `addEventListener` e cleanup com `removeEventListener`);
 - os filtros da listagem ficam na URL com `useSearchParams` (`/pokemon?tipo=fire`);

@@ -1,31 +1,35 @@
 import { useState } from 'react'
 import { imagem } from '../api/pokeapi'
 
-// Imagem oficial do Pokémon. Enquanto carrega, mostra uma silhueta.
-export default function ImagemPokemon({ id, nome, className = '', prioridade = false }) {
-  const [carregou, setCarregou] = useState(false)
-  const [falhou, setFalhou] = useState(false)
+// Imagem do Pokémon. Por padrão usa o render 3D do Pokémon HOME.
+// Se a imagem escolhida não existir, cai para a arte oficial.
+export default function ImagemPokemon({ id, nome, estilo = '3d', shiny = false, className = '', prioridade = false }) {
+  const principal = imagem(id, estilo, shiny)
+  const reserva = imagem(id, 'arte', shiny)
 
-  if (falhou) {
-    return (
-      <div className={`grid aspect-square place-items-center text-sm text-tinta/50 ${className}`}>
-        Sem imagem
-      </div>
-    )
+  // guardamos QUAL src carregou/falhou, para resetar sozinho quando o src muda
+  const [carregou, setCarregou] = useState(null)
+  const [falhas, setFalhas] = useState([])
+
+  const src = falhas.includes(principal) ? reserva : principal
+  const semImagem = falhas.includes(reserva) && src === reserva
+  const animado = estilo === 'animado' || estilo === 'costas'
+
+  if (semImagem) {
+    return <div className={`grid aspect-square place-items-center text-sm opacity-60 ${className}`}>Sem imagem</div>
   }
 
   return (
     <img
-      src={imagem(id)}
+      src={src}
       alt={nome}
-      width="475"
-      height="475"
       loading={prioridade ? 'eager' : 'lazy'}
-      onLoad={() => setCarregou(true)}
-      onError={() => setFalhou(true)}
-      className={`aspect-square object-contain transition-opacity duration-300 motion-reduce:transition-none ${
-        carregou ? 'opacity-100' : 'opacity-0'
-      } ${className}`}
+      draggable="false"
+      onLoad={() => setCarregou(src)}
+      onError={() => setFalhas((f) => [...f, src])}
+      className={`object-contain transition-opacity duration-300 motion-reduce:transition-none ${
+        animado ? '[image-rendering:auto]' : 'aspect-square'
+      } ${carregou === src ? 'opacity-100' : 'opacity-0'} ${className}`}
     />
   )
 }

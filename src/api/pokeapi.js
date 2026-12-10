@@ -23,8 +23,19 @@ function buscarJson(url) {
 
 const idDaUrl = (url) => Number(url.split('/').filter(Boolean).pop())
 
-export function imagem(id) {
-  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`
+const SPRITES = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other'
+
+// Estilos de imagem:
+//  '3d'      -> render 3D do Pokémon HOME
+//  'animado' -> modelo 3D animado (de frente)
+//  'costas'  -> modelo 3D animado (de costas)
+//  'arte'    -> arte oficial 2D
+export function imagem(id, estilo = '3d', shiny = false) {
+  const s = shiny ? 'shiny/' : ''
+  if (estilo === 'animado') return `${SPRITES}/showdown/${s}${id}.gif`
+  if (estilo === 'costas') return `${SPRITES}/showdown/back/${s}${id}.gif`
+  if (estilo === 'arte') return `${SPRITES}/official-artwork/${s}${id}.png`
+  return `${SPRITES}/home/${s}${id}.png`
 }
 
 // Acha um Pokémon da lista pelo nome ou número digitado
