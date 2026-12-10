@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --color-tinta: #1e2a5a;
+  --color-tinta-claro: #2c3c7a;
+  --color-papel: #f6f4ef;
+
+  --color-fogo: #f2542d;
+}
+
+@keyframes pulo {
+  0% { transform: translateY(24px) scale(0.92); opacity: 0; }
+  60% { transform: translateY(-6px) scale(1.02); opacity: 1; }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes flutua {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.anima-pulo { animation: pulo 700ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+.anima-flutua { animation: flutua 3.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anima-pulo, .anima-flutua { animation: none; }
+}
