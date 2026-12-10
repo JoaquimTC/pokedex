@@ -7,10 +7,11 @@ import { useBusca } from '../hooks/useBusca'
 const POPULARES = [
   [25, 'Pikachu'],
   [6, 'Charizard'],
-  [94, 'Gengar'],
-  [133, 'Eevee'],
-  [143, 'Snorlax'],
   [150, 'Mewtwo'],
+  [248, 'Tyranitar'],
+  [448, 'Lucario'],
+  [658, 'Greninja'],
+  [887, 'Dragapult'],
 ]
 
 // Muda a cada dia, mas é o mesmo para todo mundo no mesmo dia
@@ -30,7 +31,7 @@ export default function Home() {
       <div className="flex flex-col gap-5">
         <h1 className="font-display text-6xl leading-none sm:text-7xl lg:text-8xl">Pokédex</h1>
         <p className="max-w-md text-lg text-white/85">
-          Pesquise qualquer um dos {TOTAL} Pokémon da primeira geração pelo nome ou pelo número.
+          Pesquise qualquer um dos {TOTAL} Pokémon, de Kanto a Paldea, pelo nome ou pelo número.
           Ele aparece na tela, solta o grito e mostra tipos, atributos e evolução.
         </p>
         <div>

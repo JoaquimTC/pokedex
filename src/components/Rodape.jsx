@@ -6,7 +6,7 @@ export default function Rodape() {
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
           <Link to="/" className="font-display text-lg text-white">Pokédex</Link>
-          {' '}— os 151 Pokémon da primeira geração.
+          {' '}— os 1025 Pokémon, da 1ª à 9ª geração.
         </p>
         <p>
           Dados e imagens da{' '}

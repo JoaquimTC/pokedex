@@ -1,6 +1,6 @@
 # Pokédex — App multi-página com React Router
 
-Pokédex com os 151 Pokémon da primeira geração, com o visual do aparelho: carcaça vermelha, lente azul, tela, direcional e o **grito** de cada Pokémon. Os dados, as imagens 3D e os sons vêm da [PokéAPI](https://pokeapi.co), uma API pública e gratuita.
+Pokédex com os 1025 Pokémon de todas as gerações (de Kanto a Paldea), com o visual do aparelho: carcaça vermelha, lente azul, tela, direcional e o **grito** de cada Pokémon. Os dados, as imagens 3D e os sons vêm da [PokéAPI](https://pokeapi.co), uma API pública e gratuita.
 
 **Como usar:** pesquise pelo nome ou pelo número (ex: `Pikachu` ou `25`). O Pokémon aparece na tela com o número da Pokédex e solta o grito. O botão preto toca o grito de novo, e dá para trocar entre o grito atual e o do Game Boy. O direcional e as setas ← → do teclado passam para o Pokémon anterior ou o próximo.
 
@@ -20,7 +20,7 @@ Precisa de internet, porque os dados vêm da PokéAPI.
 | Rota | Página | O que mostra |
 |---|---|---|
 | `/` | `Home` | A Pokédex com o Pokémon do dia e a pesquisa |
-| `/pokemon` | `Listagem` | Os 151 Pokémon, com busca e filtro por tipo |
+| `/pokemon` | `Listagem` | Os 1025 Pokémon, com busca e filtros por geração e tipo (48 por vez, com botão "Mostrar mais") |
 | `/pokemon/:id` | `Detalhes` | A Pokédex aberta com o Pokémon do `id` da URL |
 | `*` | `NaoEncontrado` | Página 404 para endereços que não existem |
 

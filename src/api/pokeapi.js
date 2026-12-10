@@ -4,7 +4,24 @@
 import { TIPOS } from '../data/tipos'
 
 const API = 'https://pokeapi.co/api/v2'
-export const TOTAL = 151 // primeira geração
+export const TOTAL = 1025 // todas as gerações (1 a 9)
+
+// Cada geração e o intervalo de números da Pokédex nacional
+export const GERACOES = [
+  { numero: 1, regiao: 'Kanto', de: 1, ate: 151 },
+  { numero: 2, regiao: 'Johto', de: 152, ate: 251 },
+  { numero: 3, regiao: 'Hoenn', de: 252, ate: 386 },
+  { numero: 4, regiao: 'Sinnoh', de: 387, ate: 493 },
+  { numero: 5, regiao: 'Unova', de: 494, ate: 649 },
+  { numero: 6, regiao: 'Kalos', de: 650, ate: 721 },
+  { numero: 7, regiao: 'Alola', de: 722, ate: 809 },
+  { numero: 8, regiao: 'Galar', de: 810, ate: 905 },
+  { numero: 9, regiao: 'Paldea', de: 906, ate: 1025 },
+]
+
+export function geracaoDe(id) {
+  return GERACOES.find((g) => id >= g.de && id <= g.ate)
+}
 
 const cache = new Map()
 
@@ -59,18 +76,36 @@ const NOMES_ESPECIAIS = {
   'nidoran-f': 'Nidoran ♀',
   'nidoran-m': 'Nidoran ♂',
   'mr-mime': 'Mr. Mime',
+  'mr-rime': 'Mr. Rime',
+  'mime-jr': 'Mime Jr.',
   farfetchd: "Farfetch'd",
+  sirfetchd: "Sirfetch'd",
+  'ho-oh': 'Ho-Oh',
+  'porygon-z': 'Porygon-Z',
+  'type-null': 'Type: Null',
+  'jangmo-o': 'Jangmo-o',
+  'hakamo-o': 'Hakamo-o',
+  'kommo-o': 'Kommo-o',
+  flabebe: 'Flabébé',
+  'wo-chien': 'Wo-Chien',
+  'chien-pao': 'Chien-Pao',
+  'ting-lu': 'Ting-Lu',
+  'chi-yu': 'Chi-Yu',
 }
 
+const maiuscula = (p) => p.charAt(0).toUpperCase() + p.slice(1)
+
+// "tapu-koko" vira "Tapu Koko", "iron-valiant" vira "Iron Valiant"
 export function nomeBonito(nome) {
-  return NOMES_ESPECIAIS[nome] ?? nome.charAt(0).toUpperCase() + nome.slice(1)
+  return NOMES_ESPECIAIS[nome] ?? nome.split('-').map(maiuscula).join(' ')
 }
 
-// Lista dos 151, cada um com seus tipos.
+// Lista de todos os Pokémon, cada um com seus tipos.
+// Usamos a lista de espécies porque ela traz o nome limpo ("deoxys" e não "deoxys-normal").
 // A lista em si não traz os tipos, então buscamos as 18 páginas de tipo.
 export async function buscarLista() {
   const [lista, ...porTipo] = await Promise.all([
-    buscarJson(`${API}/pokemon?limit=${TOTAL}`),
+    buscarJson(`${API}/pokemon-species?limit=${TOTAL}`),
     ...Object.keys(TIPOS).map((t) => buscarJson(`${API}/type/${t}`)),
   ])
 
@@ -82,11 +117,13 @@ export async function buscarLista() {
     }
   })
 
-  return lista.results.map(({ name, url }) => {
-    const id = idDaUrl(url)
-    const tipos = (tiposDe[id] ?? []).sort((a, b) => a.slot - b.slot).map((t) => t.tipo)
-    return { id, nome: nomeBonito(name), tipos }
-  })
+  return lista.results
+    .map(({ name, url }) => {
+      const id = idDaUrl(url)
+      const tipos = (tiposDe[id] ?? []).sort((a, b) => a.slot - b.slot).map((t) => t.tipo)
+      return { id, nome: nomeBonito(name), tipos }
+    })
+    .sort((a, b) => a.id - b.id)
 }
 
 function textoEm(lista, campo) {
@@ -114,7 +151,8 @@ export async function buscarPokemon(id) {
 
   return {
     id: poke.id,
-    nome: nomeBonito(poke.name),
+    nome: nomeBonito(especie.name),
+    geracao: geracaoDe(poke.id),
     tipos: poke.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name),
     altura: poke.height / 10, // vem em decímetros
     peso: poke.weight / 10, // vem em hectogramas

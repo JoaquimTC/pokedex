@@ -122,6 +122,11 @@ function Dados({ poke, pathname, id }) {
       <TelaTexto>
         <p className="text-3xl leading-none uppercase">{poke.nome}</p>
         {poke.categoria && <p className="text-led/70">{poke.categoria}</p>}
+        {poke.geracao && (
+          <p className="text-led/70">
+            {poke.geracao.numero}ª geração · {poke.geracao.regiao}
+          </p>
+        )}
         {poke.descricao && (
           <p lang="es" className="mt-3">
             {poke.descricao}
@@ -227,7 +232,7 @@ function Invalido({ id, pathname }) {
     <>
       <TelaTexto>
         <p className="text-3xl">ERRO</p>
-        <p className="mt-2">Esta Pokédex vai do 1 (Bulbasaur) ao {TOTAL} (Mew). Pesquise um nome ou número válido.</p>
+        <p className="mt-2">Esta Pokédex vai do 1 (Bulbasaur) ao {TOTAL} (Pecharunt). Pesquise um nome ou número válido.</p>
       </TelaTexto>
       <Link to="/pokemon" className="self-start rounded-lg bg-lente px-5 py-3 font-bold text-white shadow-[0_4px_0_#0b3f8a]">
         Ver todos os Pokémon

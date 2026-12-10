@@ -53,7 +53,7 @@ export default function DexEsquerda({ id, poke, carregando, lista, mensagem, aut
             versao={versao}
             onVersao={(v) => {
               setVersao(v)
-              tocar(poke?.grito?.[v])
+              tocar(poke?.grito?.[v] ?? poke?.grito?.atual)
             }}
           />
         )}
