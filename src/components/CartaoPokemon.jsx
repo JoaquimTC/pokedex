@@ -15,12 +15,20 @@ export default function CartaoPokemon({ pokemon }) {
     >
       <Inclina3D forca={22}>
         <div className="relative grid place-items-center px-6 pt-7 pb-3 [transform-style:preserve-3d]" style={{ background: `linear-gradient(160deg, ${cor}40, ${cor}14)` }}>
-          <span className="absolute top-2 left-3 font-tela text-2xl text-tinta/50">{numero(pokemon.id)}</span>
-          <span className="absolute bottom-3 h-4 w-24 rounded-[50%] bg-black/15 blur-sm" aria-hidden="true" />
+          {/* camadas em profundidades diferentes: número atrás, Pokémon na frente */}
+          <span
+            className="pointer-events-none absolute inset-0 grid place-items-center font-display text-8xl [transform:translateZ(-20px)]"
+            style={{ color: `${cor}38` }}
+            aria-hidden="true"
+          >
+            {String(pokemon.id).padStart(3, '0')}
+          </span>
+          <span className="absolute top-2 left-3 font-tela text-2xl text-tinta/50 [transform:translateZ(20px)]">{numero(pokemon.id)}</span>
+          <span className="absolute bottom-3 h-4 w-24 rounded-[50%] bg-black/20 blur-sm" aria-hidden="true" />
           <ImagemPokemon
             id={pokemon.id}
             nome={pokemon.nome}
-            className="relative w-36 drop-shadow-[0_10px_10px_rgb(0_0_0/0.25)] [transform:translateZ(40px)]"
+            className="relative w-36 drop-shadow-[0_12px_10px_rgb(0_0_0/0.28)] transition-transform duration-300 [transform:translateZ(50px)] group-hover:[transform:translateZ(70px)_scale(1.06)] motion-reduce:transition-none"
           />
         </div>
       </Inclina3D>

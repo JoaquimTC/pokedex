@@ -45,8 +45,14 @@ export default function Detalhes() {
   const podeAutoTocar = typeof navigator !== 'undefined' && navigator.userActivation?.hasBeenActive !== false
 
   return (
-    <div className="mx-auto max-w-6xl px-3 py-8 sm:px-6">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_32px_minmax(0,1fr)] lg:gap-0">
+    <div className="relative mx-auto max-w-6xl px-3 py-8 sm:px-6">
+      {/* brilho da cor do tipo atrás do aparelho */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-0 opacity-60 blur-3xl transition-[background] duration-700"
+        style={{ background: `radial-gradient(45% 50% at 30% 45%, ${poke ? TIPOS[poke.tipos[0]].cor : 'transparent'}, transparent 70%)` }}
+        aria-hidden="true"
+      />
+      <div className="relative grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_32px_minmax(0,1fr)] lg:gap-0 lg:[perspective:1800px]">
         <DexEsquerda
           id={valido ? n : null}
           poke={poke}
@@ -64,7 +70,7 @@ export default function Detalhes() {
           ))}
         </div>
 
-        <section aria-label="Dados do Pokémon" className="carcaca relative flex flex-col rounded-3xl lg:rounded-l-lg">
+        <section aria-label="Dados do Pokémon" className="carcaca anima-abre relative flex flex-col rounded-3xl lg:rounded-l-lg">
           {/* tampa da metade direita */}
           <div className="relative hidden h-16 items-center justify-end gap-2 px-6 lg:flex" aria-hidden="true">
             <span className="h-2 w-10 rounded-full bg-black/25 shadow-[inset_0_1px_0_rgb(0_0_0/0.3)]" />

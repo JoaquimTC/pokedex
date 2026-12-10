@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import ImagemPokemon from './ImagemPokemon'
 import Inclina3D from './Inclina3D'
+import Girar360 from './Girar360'
 import { numero } from '../api/pokeapi'
 
 // Lente azul grande + três luzinhas no topo
@@ -31,7 +32,6 @@ export function Topo({ piscando = false }) {
 
 // Tela principal: imagem do Pokémon, número e nome
 export function Tela({ id, nome, cor = '#3aa6f2', carregando = false, mensagem, tocando = false, estilo = '3d', shiny = false }) {
-  const animado = estilo === 'animado' || estilo === 'costas'
 
   return (
     <div className="rounded-xl rounded-bl-[2.5rem] bg-gradient-to-b from-[#f2f2f2] to-[#d6d6d6] p-4 pb-3 shadow-[inset_0_2px_0_#fff,inset_0_-4px_0_rgb(0_0_0/0.15),0_3px_0_rgb(0_0_0/0.2)]">
@@ -40,7 +40,7 @@ export function Tela({ id, nome, cor = '#3aa6f2', carregando = false, mensagem, 
         <span className="h-2 w-2 rounded-full bg-dex" />
       </div>
 
-      <Inclina3D className="aspect-[4/3] rounded-md">
+      <Inclina3D className="aspect-[4/3] rounded-md" desligado={estilo === '360'}>
       <div className="linhas-tela relative h-full overflow-hidden rounded-md bg-tela ring-4 ring-black/70 [transform-style:preserve-3d]">
         <div className="absolute inset-0 opacity-40" style={{ background: `radial-gradient(circle at 50% 55%, ${cor}, transparent 65%)` }} />
         {/* chão em perspectiva, para dar profundidade */}
@@ -56,7 +56,13 @@ export function Tela({ id, nome, cor = '#3aa6f2', carregando = false, mensagem, 
           </div>
         ) : (
           <>
-            {id && (
+            {id && estilo === '360' && (
+              <div key={`${id}-${shiny}`} className="anima-pulo absolute inset-x-0 top-[2%] bottom-[14%]">
+                <span className="absolute bottom-[4%] left-1/2 h-[10%] w-[40%] -translate-x-1/2 rounded-[50%] bg-black/50 blur-md" aria-hidden="true" />
+                <Girar360 id={id} nome={nome ?? ''} shiny={shiny} />
+              </div>
+            )}
+            {id && estilo !== '360' && (
               <div className="absolute inset-x-0 top-[5%] bottom-[16%] [transform:translateZ(30px)]">
                 <div key={`${id}-${estilo}-${shiny}`} className="anima-pulo relative h-full w-full">
                   {/* sombra no chão */}
@@ -67,7 +73,7 @@ export function Tela({ id, nome, cor = '#3aa6f2', carregando = false, mensagem, 
                     estilo={estilo}
                     shiny={shiny}
                     prioridade
-                    className={`absolute inset-x-0 bottom-[4%] mx-auto w-full drop-shadow-[0_8px_12px_rgb(0_0_0/0.55)] ${animado ? 'h-[70%]' : 'h-[96%]'}`}
+                    className="absolute inset-x-0 bottom-[4%] mx-auto h-[96%] w-full drop-shadow-[0_8px_12px_rgb(0_0_0/0.55)]"
                   />
                 </div>
               </div>
@@ -196,8 +202,7 @@ function SetaDirecional({ para, lado }) {
 // Botões para escolher como o Pokémon aparece na tela
 const ESTILOS = [
   ['3d', '3D'],
-  ['animado', 'Animado'],
-  ['costas', 'Costas'],
+  ['360', 'Girar 360°'],
   ['arte', 'Arte'],
 ]
 

@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
 
 // Efeito 3D: o conteúdo inclina acompanhando o mouse (ou o dedo).
-export default function Inclina3D({ children, className = '', forca = 18 }) {
+export default function Inclina3D({ children, className = '', forca = 18, desligado = false }) {
   const ref = useRef(null)
   const [giro, setGiro] = useState({ x: 0, y: 0, brilhoX: 50, brilhoY: 50, ativo: false })
 
   function mover(e) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (desligado || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const caixa = ref.current.getBoundingClientRect()
     const px = (e.clientX - caixa.left) / caixa.width // 0..1
     const py = (e.clientY - caixa.top) / caixa.height

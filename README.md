@@ -1,6 +1,6 @@
 # Pokédex — App multi-página com React Router
 
-Pokédex com os 151 Pokémon da primeira geração, com o visual do aparelho: carcaça vermelha, lente azul, tela, direcional e o **grito** de cada Pokémon. Os dados, as imagens e os sons vêm da [PokéAPI](https://pokeapi.co), uma API pública e gratuita.
+Pokédex com os 151 Pokémon da primeira geração, com o visual do aparelho: carcaça vermelha, lente azul, tela, direcional e o **grito** de cada Pokémon. Os dados, as imagens 3D e os sons vêm da [PokéAPI](https://pokeapi.co), uma API pública e gratuita.
 
 **Como usar:** pesquise pelo nome ou pelo número (ex: `Pikachu` ou `25`). O Pokémon aparece na tela com o número da Pokédex e solta o grito. O botão preto toca o grito de novo, e dá para trocar entre o grito atual e o do Game Boy. O direcional e as setas ← → do teclado passam para o Pokémon anterior ou o próximo.
 
@@ -81,7 +81,10 @@ A página mostra na tela o endereço e o ID lidos da URL (caixa "Lido da URL com
 A pesquisa da Pokédex também usa a rota dinâmica: ao buscar "Pikachu", o app navega para `/pokemon/25`, e a página de detalhes lê o `25` com o `useParams`.
 
 **Extras:**
-- modelos 3D do Pokémon HOME, modelos animados (de frente e de costas), versão shiny e efeito de inclinação 3D que acompanha o mouse;
+- modelos 3D do Pokémon HOME e versão shiny;
+- modo **Girar 360°**: arraste o Pokémon para girar e ver a frente e as costas animadas (duas faces com `rotateY` e `backface-visibility`);
+- a tela e os cartões inclinam em 3D acompanhando o mouse, com camadas em profundidades diferentes (`translateZ`);
+- na página de detalhes a tampa direita da Pokédex abre girando na dobradiça;
 - grito de cada Pokémon (versão atual e do Game Boy);
 - setas do teclado trocam de Pokémon (`useEffect` com `addEventListener` e cleanup com `removeEventListener`);
 - os filtros da listagem ficam na URL com `useSearchParams` (`/pokemon?tipo=fire`);
